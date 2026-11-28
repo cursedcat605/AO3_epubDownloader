@@ -1,15 +1,9 @@
-# AO3 → EPUB 3
+## 免责声明
 
-把 AO3（Archive of Our Own）作品整本下载并转换为排版良好的 EPUB 3 电子书，单文件、无外部依赖框架。
-
-生成的 EPUB 特点：
-
-- **两种输入**：作品链接在线抓取，或直接读 AO3 `Download → HTML` 下载的单文件（格式自动识别，可批量、可与链接混用）。
-- **完整正文**：所有章节、原始排版（斜体/加粗/居中/分隔线/内链锚点/图片）全部保留。
-- **文前信息**：标题、作者、系列、Rating / Archive Warning / Category / Fandom / Relationships / Characters / Additional Tags、摘要、作者注释、统计（发布/完成时间、字数、章节数、评论、Kudos、书签、点击、语言）、原文链接。
-- **章节目录**：EPUB 3 `nav.xhtml` + 兼容旧阅读器的 `toc.ncx`，另附一页可点击的可见目录（目录 · Contents）。
-- **阅读体验**：章首标题、本章摘要/注释、章末「上一章 / 目录 / 下一章」翻页导航、自动生成的封面。
-- **元数据**：`dc:title` / `dc:creator` / `dc:language` / 全量 tags 作为 `dc:subject`、系列作为 `belongs-to-collection`、稳定 `urn:uuid`。
+- 本工具只做**格式转换**：把你在浏览器里本来就能看到的内容整理成 EPUB，供个人离线阅读。
+- 转换产出的 `.html` / `.epub` 是他人作品的复制件，**著作权属于原作者**。请勿传播、公开发布或用于商业用途；部分作者在作品页明确禁止下载，请尊重其意愿。
+- 因此本仓库的 `.gitignore` 排除了 `downloads/`、`*.html`、`*.epub`，请勿强行提交这些文件。
+- 请控制请求频率（默认 `--delay 1.2` 秒），不要给 AO3 服务器造成负担。
 
 ## 安装
 
@@ -85,18 +79,6 @@ python ao3_epub.py "D:\AO3\*.html" -o D:\Books --overwrite
 - 空段落 `<p></p>`、`div.notranslate` 等模板残留一律保留，因为它们本身参与行距排版。
 - 章节数少于 `Chapters: N/M` 里的 `M` 时会提示可能缺章。
 
-## 想在手机 / 平板上用？
-
-当前程序是桌面端 Python CLI。若要在 Android 与 iPad 上跑，可选形态对比如下（结论：优先做 PWA）：
-
-| 形态 | Android | iPad | 工作量 | 说明 |
-| --- | --- | --- | --- | --- |
-| **PWA（纯前端：DOMParser + JSZip）** | ✅ 可安装 | ✅ 加入主屏幕（Safari） | 中 | 同一套 HTML/CSS/JS 全平台可用，离线可跑；JSZip 可直接在浏览器里打包 EPUB。限制：浏览器不允许跨域抓图，iOS 只能「下载后分享」保存到「图书」 |
-| PWA + Capacitor 套壳上架 | ✅ | ✅（需 macOS + 99 美元/年） | 中高 | 在 PWA 基础上多一层原生壳，可写相册/文件系统、上架 App Store |
-| 本机 / 服务器 Python（本仓库） + 局域网或公网访问 | ✅ | ✅ | 低 | 零移植；扫描 HTML 后上传转换。缺点是要有一台常开的主机 |
-| Kivy / BeeWare | ✅ | ⚠️ 基本不可行 | 高 | iOS 打包限制多，UI 与桌面 Web 版差异大，不推荐 |
-| Termux 里跑本程序 | ✅（极客自用） | ❌ | 低 | 仅适合 Android，需要手动装 Python/lxml |
-| Pyodide（CPython→WASM） | ✅ | ✅ | 高 | 需要确认 `lxml` 的 WASM 轮子可用，目前不稳妥 |
 
 ## 关于 Cloudflare
 
@@ -146,10 +128,5 @@ OEBPS\text\chapterNNN.xhtml     # 55 章正文
 OEBPS\text\afterword.xhtml      # 后记（下载版 HTML 才有）
 ```
 
-## 免责声明
 
-- 本工具只做**格式转换**：把你在浏览器里本来就能看到的内容整理成 EPUB，供个人离线阅读。
-- 转换产出的 `.html` / `.epub` 是他人作品的复制件，**著作权属于原作者**。请勿传播、公开发布或用于商业用途；部分作者在作品页明确禁止下载，请尊重其意愿。
-- 因此本仓库的 `.gitignore` 排除了 `downloads/`、`*.html`、`*.epub`，请勿强行提交这些文件。
-- 请控制请求频率（默认 `--delay 1.2` 秒），不要给 AO3 服务器造成负担。
 
